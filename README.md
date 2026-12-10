@@ -18,6 +18,8 @@ Visual inspiration: [Aceternity UI](https://ui.aceternity.com/) for the spotligh
 
 ## Try the workflow
 
+The interactive 3D price profile samples closes from the selected window. Use the rotation controls to inspect it, and use the price chart for the full series and exact price context. Column heights are relative to the sampled minimum and maximum.
+
 1. Select a fictional company to explore the sample headlines and 60 historical closes.
 2. Click **Explain sentiment** or **Find contrary evidence** to see the phrases behind the score.
 3. Paste your own headlines, one per line. Import prices using a CSV with `Date,Close` columns and dates in YYYY-MM-DD format.

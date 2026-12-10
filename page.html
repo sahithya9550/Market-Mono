@@ -76,12 +76,35 @@ header{padding-inline:max(24px,calc((100% - 1216px)/2));background:#0b0b0beb}
 select,.ranges button{border-radius:8px}
 @media(max-width:740px){main{width:calc(100% - 28px)}header{padding-inline:15px}.hero{padding:30px 19px 22px;min-height:0}.hero h1{font-size:clamp(42px,10vw,65px)}.studio{height:204px}}
 @media(prefers-reduced-motion:reduce){.studio .speaking{animation:none}}
+
+.hero{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:center;gap:23px;padding:26px;min-height:0;border-color:#36332a;background:linear-gradient(135deg,#171714,#0e0f10 70%)}
+.hero-copy{padding:18px 0 18px 12px}.hero h1{font-size:clamp(44px,6.4vw,82px);line-height:.94;letter-spacing:-.075em}.hero p{margin-bottom:21px}.hero .eyebrow{margin-bottom:12px}
+.hero::before{mask-image:linear-gradient(90deg,black,transparent 64%)}.hero::after{background:radial-gradient(ellipse at 78% 12%,#d4bd3022,transparent 60%)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px}.primary-link,#download{display:inline-flex;align-items:center;gap:9px;border-radius:8px;font-weight:750;text-decoration:none;padding:9px 14px;border:1px solid var(--yellow);background:var(--yellow);color:#16150e}
+.primary-link:hover{background:#fff5a3}#download{border-color:#4b4b43;background:#171815;color:var(--ink)}#download:hover{border-color:var(--yellow);background:#25230d}
+.landscape{border:1px solid #37362d;margin:0;background:radial-gradient(ellipse at 51% 35%,#25251c,#121313 66%);border-radius:15px;min-width:0;overflow:hidden;box-shadow:0 18px 45px #0005}
+.profile-heading,.profile-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:13px 15px}.profile-heading{border-bottom:1px solid #ffffff11}.profile-foot{border-top:1px solid #ffffff11;min-height:52px}
+#profile-ticker{color:var(--yellow)}.scene{height:210px;display:grid;place-items:center;perspective:660px;overflow:hidden}
+.plot-floor{position:relative;width:75%;height:66%;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(var(--camera,-20deg));transition:transform .48s ease;border:1px solid #a48f4544;background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 9%),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 17%),#111211;box-shadow:0 0 40px #e4c23a18}
+.profile-bars{position:absolute;inset:0 6%;display:flex;gap:3%;align-items:center;transform-style:preserve-3d}
+.pillar{height:20px;flex:1;min-width:0;position:relative;transform-style:preserve-3d;--height:40px}
+.pillar i,.pillar::before,.pillar::after{position:absolute;inset:auto;display:block;content:"";background:#e6d345}
+.pillar i{inset:0;transform:translateZ(var(--height));background:linear-gradient(155deg,#fff4a0,#c5a629);box-shadow:0 0 12px #f9e65730}
+.pillar::before{width:100%;height:var(--height);bottom:0;transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(#dcc44b,#4a3b13)}
+.pillar::after{width:var(--height);height:100%;right:0;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,#a68e28,#3f3314)}
+.orbit-controls{display:flex;gap:6px}.orbit-controls button{padding:2px 9px;font-size:17px}
+.workspace-grid .panel{border-top-color:#535043}.workspace-grid canvas{height:225px}
+@media(max-width:740px){.hero{grid-template-columns:1fr;padding:15px;gap:14px}.hero-copy{padding:12px 1px}.hero h1{font-size:clamp(42px,10vw,66px)}.scene{height:178px}.plot-floor{width:73%}}
+@media(prefers-reduced-motion:reduce){.plot-floor{transition:none}}
 </style>
 <header><div class="brand">MARKET<b>MONO</b></div><nav aria-label="Workspace"><a href="#price-context">Price chart</a><a href="#headline-evidence">Evidence</a><a href="#research-inputs">Research inputs</a></nav></header>
 <main>
-<section class="hero"><div><p class="eyebrow">Price action &amp; headline sentiment</p><h1>Read the <em>signal.</em></h1><p>See which headlines drive the score, where they disagree, and how prices moved.</p></div><button id="download" type="button">Download report ↓</button></section>
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">Equity research workspace</p><h1>Market research<br>in <em>depth.</em></h1><p>Explore historical prices and compare them with the evidence behind each headline.</p><div class="hero-actions"><a href="#research-inputs" class="primary-link">Start research <span aria-hidden="true">↗</span></a><button id="download" type="button">Download report <span aria-hidden="true">↓</span></button></div></div>
+<figure class="landscape" aria-labelledby="profile-title"><div class="profile-heading"><figcaption class="mono" id="profile-title">3D closing-price profile</figcaption><output id="profile-ticker" class="mono"></output></div><div class="scene" aria-hidden="true"><div class="plot-floor"><div class="profile-bars" id="profile-bars"></div></div></div><div class="profile-foot"><span id="profile-span" class="small muted"></span><div class="orbit-controls" aria-label="Rotate closing-price profile"><button id="orbit-left" type="button" aria-label="Rotate left">↶</button><button id="orbit-right" type="button" aria-label="Rotate right">↷</button></div></div></figure>
+</section>
 <div class="controls"><label class="mono" for="ticker">Company</label><select id="ticker"><option value="ORBX">ORBX · Orbital Works</option><option value="LUML">LUML · Lumen Labs</option><option value="NOVA">NOVA · Nova Grid</option></select><span class="mono mode" id="mode"></span></div>
-<div class="grid">
+<div class="grid workspace-grid">
 <section class="panel" id="price-context"><div class="chart-head"><h2>Price context</h2><div class="ranges" aria-label="Chart window"><button data-range="10" aria-pressed="false">10 sessions</button><button data-range="30" aria-pressed="true">30 sessions</button><button data-range="all" aria-pressed="false">All</button></div></div>
 <div class="metrics"><div class="metric"><span>Latest close</span><b id="close"></b></div><div class="metric"><span>Window return</span><b id="return"></b></div><div class="metric"><span>Max drawdown</span><b id="risk"></b></div></div>
 <canvas id="chart" role="img" aria-label="Closing price chart"></canvas><p class="small muted" id="dates"></p></section>
@@ -102,7 +125,7 @@ const sample = {
   LUML: ['Lumen Labs cuts guidance after quarter-end review', 'Sales declined as enterprise renewals slowed', 'Credit downgrade follows new financing', 'Lumen Labs announces an investor event', 'Lumen Labs posts record revenue'],
   NOVA: ['Nova Grid posts record revenue but cuts guidance', 'Nova Grid confirms a share buyback', 'Demand weakened in the storage division', 'Nova Grid sets date for shareholder meeting', 'Nova Grid did not raise guidance']
 };
-const state = { range: '30', question: 'start' };
+const state = { range: '30', question: 'start', camera: -20 };
 const number = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const percent = value => (value > 0 ? '+' : '') + number.format(value) + '%';
 const ticker = () => $('#ticker').value;
@@ -179,6 +202,31 @@ function draw(rows) {
   canvas.setAttribute('aria-label', 'Closing prices from ' + rows[0].date + ' to ' + rows.at(-1).date + ', ending at ' + number.format(rows.at(-1).close));
 }
 
+function renderProfile(rows) {
+  const sampleCount = Math.min(11, rows.length);
+  const sampled = Array.from({ length: sampleCount }, (_, index) =>
+    rows[Math.round(index * (rows.length - 1) / (sampleCount - 1))]);
+  const values = sampled.map(row => row.close);
+  const min = Math.min(...values);
+  const spread = Math.max(...values) - min;
+  $('#profile-ticker').textContent = ticker();
+  $('#profile-span').textContent = sampleCount + ' sampled closes · relative heights';
+  $('#profile-bars').replaceChildren(...values.map(value => {
+    const pillar = document.createElement('div');
+    pillar.className = 'pillar';
+    const ratio = spread ? (value - min) / spread : .5;
+    pillar.style.setProperty('--height', (19 + ratio * 58) + 'px');
+    pillar.append(document.createElement('i'));
+    return pillar;
+  }));
+}
+function rotateProfile(direction) {
+  state.camera += direction * 18;
+  $('.plot-floor').style.setProperty('--camera', state.camera + 'deg');
+}
+$('#orbit-left').addEventListener('click', () => rotateProfile(-1));
+$('#orbit-right').addEventListener('click', () => rotateProfile(1));
+
 function explain() {
   const result = state.analysis;
   const stats = priceStats(windowRows());
@@ -228,6 +276,7 @@ function render() {
     return item;
   }));
   explain();
+  renderProfile(rows);
   draw(rows);
 }
 function exportFile(filename, mime, contents) {
