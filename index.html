@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Mono — Stock Research</title>
+<style>
+:root{--ink:#171716;--paper:#f8f7f2;--line:#d9d8d0;--yellow:#ffe34a;--muted:#5d5c56}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,select,textarea{border:1px solid var(--ink);background:white;border-radius:3px}button,select{padding:9px 13px;font-weight:720}button:hover,button[aria-pressed="true"],select:hover{background:var(--yellow)}:focus-visible{outline:3px solid #8a6400;outline-offset:3px}::selection{background:var(--yellow);color:var(--ink)}
+header{background:var(--ink);color:white;padding:16px max(22px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:19px;font-weight:850;white-space:nowrap}.brand b{color:var(--yellow)}header span{font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+main{width:min(1160px,calc(100% - 40px));margin:auto}.hero{padding:52px 0 34px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;border-bottom:1px solid var(--ink)}h1{font-size:clamp(44px,8vw,96px);font-weight:900;letter-spacing:-.085em;line-height:.9;margin:0 0 18px}.hero p{margin:0;color:var(--muted);font-size:17px}.eyebrow,.metric span,.mono{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.hero .eyebrow{margin:0 0 16px;color:var(--ink)}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 0}.controls .mode{margin-left:auto}.yellow{background:var(--yellow)}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}.panel{background:#fff;border:1px solid var(--ink);border-radius:4px;min-width:0;padding:21px}.panel h2{font-size:23px;letter-spacing:-.04em;margin:0 0 12px}.chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.ranges{display:flex;gap:5px}.ranges button{padding:4px 9px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.metric{border-top:1px solid var(--line);padding-top:9px}.metric b{display:block;font-size:clamp(19px,4vw,32px);letter-spacing:-.055em}.metric span,.muted{color:var(--muted)}canvas{display:block;width:100%;height:194px}.robot-panel{background:var(--ink);color:#fff;padding:0;display:flex;flex-direction:column}.studio{background-color:#242422;background-image:radial-gradient(#696960 1px,transparent 1px);background-size:16px 16px;display:grid;place-items:center;min-height:192px;overflow:hidden;position:relative}.studio::before{content:"";position:absolute;width:142px;height:142px;border-radius:50%;background:var(--yellow)}.bot{position:relative;width:104px;animation:float 4s ease-in-out infinite;filter:drop-shadow(6px 10px 0 #0003)}.antenna{height:20px;border-left:3px solid #141414;margin-left:50%;position:relative}.antenna::before{content:"";width:10px;height:10px;background:#fff;border:3px solid #151515;border-radius:50%;position:absolute;left:-7px;top:-3px}.head{height:67px;border:4px solid #181818;background:#fff;border-radius:23px 23px 18px 18px;display:grid;place-items:center}.visor{width:76px;height:40px;background:#151515;border-radius:13px;display:flex;gap:17px;justify-content:center;align-items:center}.eye{width:11px;height:12px;background:var(--yellow);border-radius:2px;animation:blink 5s infinite}.body{width:62px;height:39px;border:4px solid #151515;background:#e6e5dd;border-radius:12px 12px 24px 24px;margin:-2px auto 0;display:grid;place-items:center}.body i{width:16px;height:6px;border-radius:2px;background:#1b1b1b}.speaking .eye{animation:pulse .35s alternate 5}@keyframes float{50%{transform:translateY(-7px) rotate(-3deg)}}@keyframes blink{92%{transform:scaleY(1)}94%{transform:scaleY(.13)}96%{transform:scaleY(1)}}@keyframes pulse{to{transform:scaleY(.55)}}
+.guide{padding:19px 21px}.guide h2{margin-bottom:6px}.guide p{margin:0 0 13px;min-height:65px;color:#eeede6}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{background:transparent;color:white;border-color:#a09f96;padding:5px 8px;font-size:12px}.chips button:hover,.chips button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}.lower{margin-top:16px}.evidence{margin-top:16px}.split{display:flex;gap:10px;flex-wrap:wrap}.split span{border:1px solid var(--line);padding:5px 9px}.row{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.row summary{font-weight:720}.row summary span{font:700 11px ui-monospace,monospace;background:#eee;padding:4px 6px;margin-right:8px}.row summary .mixed{background:var(--yellow)}textarea{width:100%;min-height:128px;padding:10px;resize:vertical}label{display:block;font-weight:720;margin:10px 0 5px}input[type=file]{width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{min-height:24px;color:var(--muted)}footer{padding:24px 0;font-size:13px}.small{font-size:13px}.sources{margin-top:18px}.sources a{color:inherit}
+@media(max-width:740px){.grid,.hero{grid-template-columns:1fr}.hero{padding:35px 0 24px}.controls .mode{margin-left:0}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+</style>
+<header><div class="brand">MARKET<b>MONO</b></div><span>Stock research workspace</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">Price action &amp; headline sentiment</p><h1>Read the signal.</h1><p>See which headlines drive the score, where they disagree, and how prices moved.</p></div><button id="download" type="button">Download report ↓</button></section>
+<div class="controls"><label class="mono" for="ticker">Company</label><select id="ticker"><option value="ORBX">ORBX · Orbital Works</option><option value="LUML">LUML · Lumen Labs</option><option value="NOVA">NOVA · Nova Grid</option></select><span class="mono mode" id="mode"></span></div>
+<div class="grid">
+<section class="panel"><div class="chart-head"><h2>Price context</h2><div class="ranges" aria-label="Chart window"><button data-range="10" aria-pressed="false">10 sessions</button><button data-range="30" aria-pressed="true">30 sessions</button><button data-range="all" aria-pressed="false">All</button></div></div>
+<div class="metrics"><div class="metric"><span>Latest close</span><b id="close"></b></div><div class="metric"><span>Window return</span><b id="return"></b></div><div class="metric"><span>Max drawdown</span><b id="risk"></b></div></div>
+<canvas id="chart" role="img" aria-label="Closing price chart"></canvas><p class="small muted" id="dates"></p></section>
+<section class="panel robot-panel"><div class="studio"><div class="bot" aria-hidden="true"><div class="antenna"></div><div class="head"><div class="visor"><i class="eye"></i><i class="eye"></i></div></div><div class="body"><i></i></div></div></div>
+<div class="guide"><h2>Ask Mono</h2><p id="guide" aria-live="polite"></p><div class="chips"><button data-question="start">Get started</button><button data-question="score">Explain sentiment</button><button data-question="contrary">Find contrary evidence</button><button data-question="risk">Explain price risk</button></div></div></section>
+</div>
+<div class="grid lower">
+<section class="panel"><h2>Headline evidence</h2><div class="metrics"><div class="metric"><span>Sentiment index</span><b id="score"></b></div><div class="metric"><span>Evidence coverage</span><b id="coverage"></b></div><div class="metric"><span>Duplicates removed</span><b id="duplicates"></b></div></div><div class="split mono" id="counts"></div><div class="evidence" id="evidence"></div></section>
+<section class="panel"><h2>Research inputs</h2><form id="form"><label for="headlines">Headlines or notes</label><textarea id="headlines" maxlength="30000" placeholder="One headline per line"></textarea><div class="actions"><button class="yellow" type="submit">Analyze headlines</button><button type="button" id="reset">Restore sample</button></div></form><label for="prices">Import historical prices</label><input id="prices" type="file" accept=".csv,text/csv"><div class="actions"><button type="button" id="example">Download sample CSV</button></div><p class="small muted">CSV columns are Date and Close. Use YYYY-MM-DD and positive prices.</p><p class="status" id="status" role="status"></p></section>
+</div>
+<footer><details class="sources"><summary>How scoring works &amp; research sources</summary><p>Financial phrases contribute positive or negative points. Recognized negation suppresses a match. Headlines with both sides are marked mixed. Unclear headlines remain in the index denominator, lowering the score magnitude when evidence is sparse. The index runs from −100 to +100 and does not predict returns.</p><p>Research background: <a href="https://arxiv.org/abs/1908.10063">Araci — FinBERT</a> · <a href="https://doi.org/10.1111/j.1540-6261.2010.01625.x">Loughran &amp; McDonald — Financial Dictionaries</a>.</p></details><p>Sample companies and data are fictional. For research and education.</p></footer>
+</main>
+<script>
+const signals = [
+  [/\b(?:beats? (?:analyst |earnings )?(?:estimates|expectations)|above consensus|tops? forecasts)\b/gi, 3, 'Results above expectations'],
+  [/\b(?:miss(?:es|ed)? (?:analyst |earnings )?(?:estimates|expectations)|below consensus)\b/gi, -3, 'Results below expectations'],
+  [/\b(?:rais(?:e[sd]?|ing)|boost(?:s|ed)?) (?:its |full-year )?(?:guidance|outlook|forecast)\b/gi, 3, 'Higher outlook'],
+  [/\b(?:cut(?:s)?|lower(?:s|ed)?) (?:its |full-year )?(?:guidance|outlook|forecast)\b/gi, -3, 'Lower outlook'],
+  [/\b(?:revenue|profit|sales|margin|earnings|demand) (?:grew|rose|rises|increased|expanded|accelerated|rebounded)\b/gi, 2, 'Stronger fundamentals'],
+  [/\b(?:revenue|profit|sales|margin|earnings|demand) (?:fell|falls|declined|dropped|contracted|slowed|weakened)\b/gi, -2, 'Weaker fundamentals'],
+  [/\b(?:share buyback|buyback authorization|dividend increase|credit upgrade|debt repayment)\b/gi, 2, 'Capital or credit improvement'],
+  [/\b(?:dividend cut|credit downgrade|accounting probe|liquidity shortfall|default risk|product recall|impairment charge)\b/gi, -2, 'Capital, credit, or operating risk'],
+  [/\b(?:record revenue|record profit|secured a contract|won a contract)\b/gi, 2, 'Positive operating event'],
+  [/\b(?:layoffs|job cuts|regulatory investigation|production halt)\b/gi, -1, 'Operating pressure']
+];
+
+function classify(text) {
+  const matches = signals.flatMap(([expression, weight, reason]) =>
+    Array.from(text.matchAll(expression), match => {
+      const preceding = text.slice(0, match.index).split(/[.!?;:,]|\b(?:but|while|however)\b/i).at(-1);
+      if (/\b(?:not|never|no|denied|denies|without|failed to)\b(?:\W+\w+){0,3}\W*$/i.test(preceding)) return null;
+      return { phrase: match[0], weight, reason };
+    }).filter(Boolean));
+  const evidence = [...new Map(matches.map(match => [match.reason, match])).values()];
+  const positive = evidence.some(match => match.weight > 0);
+  const negative = evidence.some(match => match.weight < 0);
+  const score = Math.max(-5, Math.min(5, evidence.reduce((total, match) => total + match.weight, 0)));
+  return { text, evidence, score, label: positive && negative ? 'Mixed' : positive ? 'Positive' : negative ? 'Negative' : 'Unclear' };
+}
+
+function analyze(headlines) {
+  const unique = new Map();
+  for (const headline of headlines) {
+    const clean = headline.trim();
+    const key = clean.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    if (key && !unique.has(key)) unique.set(key, clean);
+  }
+  const rows = [...unique.values()].map(classify);
+  const counts = { Positive: 0, Negative: 0, Mixed: 0, Unclear: 0 };
+  rows.forEach(row => counts[row.label]++);
+  const covered = rows.length - counts.Unclear;
+  const index = rows.length ? Math.round(rows.reduce((sum, row) => sum + row.score, 0) / (5 * rows.length) * 100) : 0;
+  return { rows, counts, covered, index, duplicates: headlines.filter(line => line.trim()).length - rows.length };
+}
+
+function parsePrices(csv) {
+  const [header, ...lines] = csv.trim().replace(/^\uFEFF/, '').split(/\r?\n/);
+  const columns = header.toLowerCase().split(',').map(word => word.trim().replace(/^"|"$/g, ''));
+  const dateIndex = columns.indexOf('date');
+  const closeIndex = columns.indexOf('close');
+  if (dateIndex < 0 || closeIndex < 0) throw Error('The CSV needs Date and Close columns.');
+  const rows = lines.filter(line => line.trim()).map(line => {
+    const cells = line.split(',').map(cell => cell.trim().replace(/^"|"$/g, ''));
+    const date = cells[dateIndex];
+    const close = Number(cells[closeIndex]);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || !Number.isFinite(Date.parse(date)) ||
+        new Date(date).toISOString().slice(0, 10) !== date || !Number.isFinite(close) || close <= 0) {
+      throw Error('Use valid YYYY-MM-DD dates and positive closing prices.');
+    }
+    return { date, close };
+  }).sort((first, second) => first.date.localeCompare(second.date));
+  if (rows.length < 2 || new Set(rows.map(row => row.date)).size !== rows.length) {
+    throw Error('Provide at least two rows with unique trading dates.');
+  }
+  return rows;
+}
+
+function priceStats(rows) {
+  let peak = rows[0].close;
+  let drawdown = 0;
+  for (const { close } of rows) {
+    peak = Math.max(peak, close);
+    drawdown = Math.min(drawdown, (close / peak - 1) * 100);
+  }
+  return { change: (rows.at(-1).close / rows[0].close - 1) * 100, drawdown };
+}
+
+const $ = selector => document.querySelector(selector);
+const sample = {
+  ORBX: ['Orbital Works beats expectations and raises guidance', 'Revenue grew after two satellite orders', 'Demand weakened, but Orbital Works won a contract', 'Board sets date for investor briefing', 'Orbital Works confirms a product recall'],
+  LUML: ['Lumen Labs cuts guidance after quarter-end review', 'Sales declined as enterprise renewals slowed', 'Credit downgrade follows new financing', 'Lumen Labs announces an investor event', 'Lumen Labs posts record revenue'],
+  NOVA: ['Nova Grid posts record revenue but cuts guidance', 'Nova Grid confirms a share buyback', 'Demand weakened in the storage division', 'Nova Grid sets date for shareholder meeting', 'Nova Grid did not raise guidance']
+};
+const state = { range: '30', question: 'start' };
+const number = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const percent = value => (value > 0 ? '+' : '') + number.format(value) + '%';
+const ticker = () => $('#ticker').value;
+
+function makePrices(symbol) {
+  const index = Object.keys(sample).indexOf(symbol);
+  const rows = [];
+  for (let day = 0; rows.length < 60; day++) {
+    const date = new Date(Date.UTC(2026, 0, 5 + day));
+    if ([0, 6].includes(date.getUTCDay())) continue;
+    const step = rows.length;
+    const close = (65 + 27 * index + step * [.57, -.32, .19][index] +
+      Math.sin(step * .37 + index) * 3.1 + Math.cos(step * .89) * 1.1);
+    rows.push({ date: date.toISOString().slice(0, 10), close: Number(close.toFixed(2)) });
+  }
+  return rows;
+}
+
+function setSample() {
+  state.prices = makePrices(ticker());
+  state.customPrices = false;
+  state.customText = false;
+  $('#prices').value = '';
+  $('#headlines').value = sample[ticker()].join('\n');
+  refreshAnalysis();
+  $('#status').textContent = 'Fictional sample loaded.';
+}
+function refreshAnalysis() {
+  state.analysis = analyze($('#headlines').value.split(/\r?\n/));
+  render();
+}
+function windowRows() { return state.range === 'all' ? state.prices : state.prices.slice(-Number(state.range)); }
+
+function draw(rows) {
+  const canvas = $('#chart');
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const values = rows.map(row => row.close);
+  const min = values.reduce((current, value) => Math.min(current, value), Infinity);
+  const max = values.reduce((current, value) => Math.max(current, value), -Infinity);
+  const spread = max - min || 1;
+  const left = 58, right = width - 10, top = 13, bottom = height - 16;
+  const points = values.map((value, index) => [
+    left + index / (values.length - 1) * (right - left),
+    bottom - ((value - min) / spread * .8 + .1) * (bottom - top)
+  ]);
+  ctx.font = '11px monospace';
+  ctx.fillStyle = '#5d5c56';
+  ctx.strokeStyle = '#dddcd5';
+  for (let tick = 0; tick < 5; tick++) {
+    const y = top + (bottom - top) * tick / 4;
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+    ctx.fillText(((max === min ? min + .9 : max + spread / 8) - spread * 1.25 * tick / 4).toFixed(1), 1, y + 4);
+  }
+  ctx.beginPath();
+  ctx.moveTo(points[0][0], bottom);
+  points.forEach(([x, y]) => ctx.lineTo(x, y));
+  ctx.lineTo(right, bottom);
+  ctx.closePath();
+  const fill = ctx.createLinearGradient(0, top, 0, bottom);
+  fill.addColorStop(0, '#ffe34adb'); fill.addColorStop(1, '#ffe34a05');
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(...points[0]);
+  points.slice(1).forEach(point => ctx.lineTo(...point));
+  ctx.strokeStyle = '#171716'; ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(...points.at(-1), 4, 0, 2 * Math.PI);
+  ctx.fillStyle = '#171716'; ctx.fill();
+  canvas.setAttribute('aria-label', 'Closing prices from ' + rows[0].date + ' to ' + rows.at(-1).date + ', ending at ' + number.format(rows.at(-1).close));
+}
+
+function explain() {
+  const result = state.analysis;
+  const stats = priceStats(windowRows());
+  const negative = result.rows.find(row => row.label === 'Mixed') ??
+    result.rows.find(row => row.label === (result.index < 0 ? 'Positive' : 'Negative'));
+  const explanations = {
+    start: 'I’m Mono. Choose a company, or paste your own headlines below. Then ask me to explain the evidence behind the score or read the price chart.',
+    score: result.rows.length ? 'The sentiment index is ' + result.index + ' out of ±100. I matched financial phrases in ' + result.covered + ' of ' + result.rows.length + ' unique headlines. Expand a headline to inspect those phrases.' : 'Add at least one headline and select Analyze headlines to calculate sentiment.',
+    contrary: negative ? 'Read this counterpoint: “' + negative.text + '” I marked it ' + negative.label.toLowerCase() + ' based on ' + negative.evidence.map(item => '“' + item.phrase + '”').join(' and ') + '.' : 'There is no clear counterpoint in this input. Add headlines from more perspectives to see whether the signals disagree.',
+    risk: 'Closing prices changed ' + percent(stats.change) + ' over this window. The largest drop from an earlier high was ' + percent(Math.abs(stats.drawdown)).replace('+','') + '. That describes the selected history.'
+  };
+  $('#guide').textContent = explanations[state.question];
+  document.querySelectorAll('[data-question]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.question === state.question)));
+}
+
+function render() {
+  const rows = windowRows();
+  const stats = priceStats(rows);
+  const result = state.analysis;
+  $('#mode').textContent = (state.customPrices ? 'Imported prices' : 'Sample prices') + ' / ' +
+    (state.customText ? 'Your headlines' : 'Sample headlines');
+  $('#close').textContent = number.format(rows.at(-1).close);
+  $('#return').textContent = percent(stats.change);
+  $('#risk').textContent = percent(stats.drawdown);
+  $('#dates').textContent = rows[0].date + ' → ' + rows.at(-1).date + ' · ' + rows.length + ' sessions';
+  $('#score').textContent = result.covered ? String(result.index) : '—';
+  $('#coverage').textContent = result.covered + ' / ' + result.rows.length;
+  $('#duplicates').textContent = result.duplicates;
+  $('#counts').replaceChildren(...Object.entries(result.counts).map(([label, count]) => {
+    const item = document.createElement('span');
+    item.textContent = label + ' ' + count;
+    return item;
+  }));
+  $('#evidence').replaceChildren(...result.rows.map(row => {
+    const item = document.createElement('details');
+    item.className = 'row';
+    const summary = document.createElement('summary');
+    const label = document.createElement('span');
+    label.className = row.label.toLowerCase();
+    label.textContent = row.label;
+    summary.append(label, row.text);
+    const details = document.createElement('p');
+    details.textContent = row.evidence.map(entry => entry.phrase + ' (' + entry.reason + ', ' + entry.weight + ')').join(' · ') ||
+      'No recognized financial phrase after checking for negation.';
+    item.append(summary, details);
+    return item;
+  }));
+  explain();
+  draw(rows);
+}
+function exportFile(filename, mime, contents) {
+  const url = URL.createObjectURL(new Blob([contents], { type: mime }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('#ticker').addEventListener('change', setSample);
+$('#reset').addEventListener('click', setSample);
+$('#form').addEventListener('submit', event => {
+  event.preventDefault();
+  const headlines = $('#headlines').value.split(/\r?\n/).filter(line => line.trim());
+  if (!headlines.length || headlines.length > 150) {
+    $('#status').textContent = 'Enter between 1 and 150 headlines.';
+    return;
+  }
+  state.customText = $('#headlines').value.trim() !== sample[ticker()].join('\n');
+  state.question = 'score';
+  refreshAnalysis();
+  $('#status').textContent = 'Headline analysis complete.';
+});
+$('#prices').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 2_000_000) throw Error('Choose a CSV smaller than 2 MB.');
+    const source = await file.text();
+    if (event.target.files[0] !== file) return;
+    state.prices = parsePrices(source);
+    state.customPrices = true;
+    state.question = 'risk';
+    render();
+    $('#status').textContent = 'Historical prices imported.';
+  } catch (error) {
+    $('#status').textContent = error.message;
+    event.target.value = '';
+  }
+});
+$('#example').addEventListener('click', () => exportFile(ticker() + '-sample.csv', 'text/csv',
+  ['Date,Close', ...makePrices(ticker()).map(row => row.date + ',' + row.close)].join('\n')));
+$('#download').addEventListener('click', () => {
+  const rows = windowRows();
+  const stats = priceStats(rows);
+  const report = ['# Market Mono Research Report', '', 'Company selection: ' + ticker(),
+    'Price source: ' + (state.customPrices ? 'Imported CSV' : 'Fictional sample'),
+    'Headline source: ' + (state.customText ? 'User input' : 'Fictional sample'),
+    'Price window: ' + rows[0].date + ' through ' + rows.at(-1).date,
+    'Price return: ' + percent(stats.change), 'Max drawdown: ' + percent(stats.drawdown),
+    'Sentiment index: ' + (state.analysis.covered ? state.analysis.index : 'Unavailable'),
+    'Coverage: ' + state.analysis.covered + ' / ' + state.analysis.rows.length, '', '## Evidence',
+    ...state.analysis.rows.map(row => '- ' + row.label + ': ' + row.text + ' | ' + (row.evidence.map(entry => entry.phrase).join(', ') || 'No match'))];
+  exportFile(ticker() + '-research.md', 'text/markdown', report.join('\n'));
+});
+document.querySelectorAll('[data-range]').forEach(button => button.addEventListener('click', () => {
+  state.range = button.dataset.range;
+  document.querySelectorAll('[data-range]').forEach(item =>
+    item.setAttribute('aria-pressed', String(item === button)));
+  render();
+}));
+document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => {
+  state.question = button.dataset.question;
+  explain();
+  $('.bot').classList.remove('speaking');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('.bot').classList.add('speaking')));
+}));
+new ResizeObserver(() => { if (state.prices) draw(windowRows()); }).observe($('#chart'));
+setSample();
+</script>
+</html>
