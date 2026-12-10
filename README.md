@@ -8,7 +8,7 @@
 <img alt="HTML and CSS" src="https://img.shields.io/badge/HTML%20%2B%20CSS-171716">
 <img alt="No API keys" src="https://img.shields.io/badge/API%20keys-none-ffe34a?labelColor=171716">
 
-[Try the workflow](#try-the-workflow) · [Architecture](#architecture) · [Quick start](#quick-start)
+[Open live demo](https://sahithya-market-mono.onrender.com/) · [Try the workflow](#try-the-workflow) · [Architecture](#architecture) · [Quick start](#quick-start)
 
 </div>
 
