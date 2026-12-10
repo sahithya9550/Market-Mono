@@ -2,7 +2,7 @@
 
 # Market Mono
 
-**Read the signal.** A stock research workspace with explainable headline sentiment, historical price context, and an animated robot guide.
+**Read the signal.** A stock research workspace with explainable headline sentiment, historical price context, and an faceless metallic robot guide.
 
 <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ffe34a?labelColor=171716&logo=javascript">
 <img alt="HTML and CSS" src="https://img.shields.io/badge/HTML%20%2B%20CSS-171716">
@@ -12,7 +12,7 @@
 
 </div>
 
-![Market Mono dashboard showing the price chart, headline evidence, and the animated robot guide](docs/demo.webp)
+![Market Mono dashboard showing the price chart, headline evidence, and the faceless metallic robot guide](docs/demo.webp)
 
 Visual inspiration: [Aceternity UI](https://ui.aceternity.com/) for the spotlight, card grid, and border treatments. The styles are implemented in this project’s own CSS.
 
