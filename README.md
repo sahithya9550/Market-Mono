@@ -14,6 +14,8 @@
 
 ![Market Mono dashboard showing the price chart, headline evidence, and the animated robot guide](docs/demo.webp)
 
+Visual inspiration: [Aceternity UI](https://ui.aceternity.com/) for the spotlight, card grid, and border treatments. The styles are implemented in this project’s own CSS.
+
 ## Try the workflow
 
 1. Select a fictional company to explore the sample headlines and 60 historical closes.
