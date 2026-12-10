@@ -18,7 +18,7 @@ Visual inspiration: [Aceternity UI](https://ui.aceternity.com/) for the spotligh
 
 ## Try the workflow
 
-The interactive 3D price profile samples closes from the selected window. Use the rotation controls to inspect it, and use the price chart for the full series and exact price context. Column heights are relative to the sampled minimum and maximum.
+Drag the 3D scene to orbit, or use the arrow keys. Switch between price and sentiment, zoom in or out, and select a pillar or use the Inspect menu. Price mode samples up to 14 closes in the current window, with heights relative to that sample. Sentiment mode shows the first 12 unique headlines and exposes each score and label. The detailed chart and headline list show the full inputs.
 
 1. Select a fictional company to explore the sample headlines and 60 historical closes.
 2. Click **Explain sentiment** or **Find contrary evidence** to see the phrases behind the score.
