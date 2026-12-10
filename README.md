@@ -1,15 +1,48 @@
+<div align="center">
+
 # Market Mono
 
-A browser-based stock research workspace with an animated guide, explainable headline sentiment, and historical price context. Open `index.html` directly or serve it as a static GitHub Pages site.
+**Read the signal.** A stock research workspace with explainable headline sentiment, historical price context, and an animated robot guide.
 
-## Use it
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ffe34a?labelColor=171716&logo=javascript">
+<img alt="HTML and CSS" src="https://img.shields.io/badge/HTML%20%2B%20CSS-171716">
+<img alt="No API keys" src="https://img.shields.io/badge/API%20keys-none-ffe34a?labelColor=171716">
 
-1. Pick a fictional ticker to explore sample data.
-2. Replace the sample headlines with your own text, one headline per line. Use headlines you have permission to use.
-3. Import a historical price CSV containing `Date,Close`. Dates use YYYY-MM-DD.
-4. Ask the guide about sentiment, contrary evidence, or historical risk. Download the evidence and results as a Markdown report.
+[Try the workflow](#try-the-workflow) · [Architecture](#architecture) · [Quick start](#quick-start)
 
-The app uses no API keys, accounts, external requests, or paid models. Inputs are processed in the browser. Sample prices and headlines are fictional. The guide explains the computed results through built-in response templates.
+</div>
+
+![Market Mono dashboard showing the price chart, headline evidence, and the animated robot guide](docs/demo.webp)
+
+## Try the workflow
+
+1. Select a fictional company to explore the sample headlines and 60 historical closes.
+2. Click **Explain sentiment** or **Find contrary evidence** to see the phrases behind the score.
+3. Paste your own headlines, one per line. Import prices using a CSV with `Date,Close` columns and dates in YYYY-MM-DD format.
+4. Choose a chart window and click **Download report** to export the analysis.
+
+Sample companies, headlines, and prices are fictional. The dashboard processes inputs in your browser without accounts, API keys, or external requests.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Headlines"] --> B["Match phrases and deduplicate"]
+    C["Price CSV"] --> D["Validate dates and calculate returns"]
+    B --> E["Dashboard and robot explanations"]
+    D --> E
+    E --> F["Download research report"]
+```
+
+## Quick start
+
+Download [index.html](./index.html) and open it directly in your browser. If you prefer a local server, run this from the repository root.
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000`. Run `node --test` to verify the analysis functions. Run `node build.mjs` to regenerate the standalone HTML after changes to the engine or page template.
 
 ## Method
 
@@ -18,10 +51,6 @@ The finance-specific rules are original. The scorer finds and displays matching 
 Price return uses the first and last closing prices from the selected window. Drawdown is the maximum peak-to-trough decline over the same window. Text sentiment and prices can cover different dates because pasted headlines do not carry timestamps.
 
 The original implementation was informed by [FinBERT](https://arxiv.org/abs/1908.10063) and [Loughran & McDonald](https://doi.org/10.1111/j.1540-6261.2010.01625.x). It uses neither model weights nor their dictionaries. No external dataset benchmark has been run.
-
-## Development
-
-Run `node --test` to check the analysis engine. Run `node build.mjs` after changing the engine or page template to refresh the standalone HTML.
 
 ## Publish on GitHub Pages
 
