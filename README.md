@@ -57,3 +57,9 @@ The original implementation was informed by [FinBERT](https://arxiv.org/abs/1908
 ## Publish on GitHub Pages
 
 Place the project files at the root of a public GitHub repository. In Settings → Pages, choose Deploy from a branch, then select the default branch and the root folder. The standalone page requires no build step or secrets.
+
+## Deploy on self-hosted Coolify
+
+Create a **Public Repository** resource and enter `https://github.com/sahithya9550/Market-Mono`. Choose `main`, the **Static** build pack, and base directory `/`. Use the default Nginx configuration and port `80` if Coolify asks for a port. Set the application domain and deploy. The repository already contains the finished `index.html`. No build command, environment variables, or API keys are required.
+
+[Coolify static deployment documentation](https://coolify.io/docs/applications/builds/static)
